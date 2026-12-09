@@ -4,8 +4,15 @@ const routes = express.Router();
 
 
 routes.post("/create", (req, res) => {
-    console.log(req.body);
-    console.log(req.cookies);
+    const token = req.cookies.token;
+
+    if(!token){
+        return res.status(401).json({
+            message: "Unauthorized"
+        })
+    }
+
+
     res.send("Post created successfully");
 })
 module.exports = routes;
