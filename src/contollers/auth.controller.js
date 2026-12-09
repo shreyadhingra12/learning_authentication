@@ -28,7 +28,8 @@ async function registerUser(req, res) {
 
   res.status(201).json({
     message: "User Resgister Successfully",
-    user
+    user,
+    token
   })
 }
 
